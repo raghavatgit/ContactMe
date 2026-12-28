@@ -1,60 +1,47 @@
-# ContactMe: 3D Interactive Web Portal
+<p align="center">
+  <img src="./docs/header.svg" width="100%" alt="ContactMe. Paper lanterns floating on a lake at night" />
+</p>
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-contactraghav.web.app-brightgreen.svg?style=flat-square)](https://contactraghav.web.app)
-[![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E.svg?style=flat-square&logo=javascript)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
-[![CSS3](https://img.shields.io/badge/CSS3-3D%20Transforms-1572B6.svg?style=flat-square&logo=css3)](https://developer.mozilla.org/en-US/docs/Web/CSS)
-[![Firebase](https://img.shields.io/badge/Hosted%20on-Firebase-FFCA28.svg?style=flat-square&logo=firebase)](https://firebase.google.com/)
+<p align="center">
+  <a href="#preview-locally"><strong>Preview locally</strong></a> &nbsp; · &nbsp;
+  <a href="#how-it-moves"><strong>How it moves</strong></a> &nbsp; · &nbsp;
+  <a href="https://contactraghav.web.app/"><strong>Current portfolio</strong></a>
+</p>
 
-An interactive 3D contact card and personal portal showcasing CSS spatial mathematics, mouse-tracking physics, and modern web aesthetics.
+**ContactMe** is an earlier version of my personal links page. I wanted each card to feel like something you could pick up. Move the pointer across my initials and the panel tilts while the stars drift behind it.
 
-* **Live Demo:** [contactraghav.web.app](https://contactraghav.web.app)
+The [portfolio I use today](https://contactraghav.web.app/) takes you through my projects by cable car. The instructions below open the original card design in this repository.
 
----
+<p align="center">
+  <img src="./docs/cards.webp" width="100%" alt="My initials and name on a glassy panel, over drifting stars" />
+</p>
 
-## Overview
+## Preview locally
 
-ContactMe reimagines the traditional contact page into an engaging spatial experience. By calculating cursor coordinates in real time, the interface applies dynamic 3D perspective transforms, specular lighting highlights, and tactile spring physics to social and contact nodes.
+From the repository root, start a local server with Python 3.
 
+```sh
+python -m http.server 8000 --bind 127.0.0.1
 ```
-[ User Cursor Movement (X, Y Coordinates) ]
-                     |
-       [ Matrix Transform Math (JS) ]
-                     |
-[ 3D Perspective Tilt + Dynamic Lighting + Spring Physics ]
-```
 
----
+Open `http://127.0.0.1:8000/` in a browser with WebGL. Move from the profile panel to a social link to compare the tilt. Click a **Currently** card to see the ripple without opening another site. Stop the server with **Ctrl+C**.
 
-## Highlights
+There’s no package install or build step. The page loads Three.js r134 and Vanilla Tilt 1.8.1 from cdnjs and the Outfit typeface from Google Fonts. You’ll need a connection for those resources.
 
-* **Real-Time Cursor Physics:** Smooth 3D rotational tilt reacting to cursor velocity and position.
-* **Pure Web Standards:** Built using clean HTML5, modern CSS3 3D transforms (`perspective`, `rotateX`, `rotateY`, `transform-style: preserve-3d`), and Vanilla JavaScript for maximum frame rates.
-* **Responsive Layout:** Automatically adapts from desktop hover-based spatial matrices to touch-friendly mobile gestures.
-* **Instant Loading:** Zero heavy third-party framework dependencies, resulting in sub-50KB total asset weight.
+## How it moves
 
----
+- **Depth.** [script.js](./script.js) draws 3,500 colored points with Three.js. On each frame, the particle field moves a little closer to the pointer’s target rotation. That delay creates the parallax effect.
+- **Light.** Vanilla Tilt lets the profile panel turn up to 15° and the smaller cards up to 10°. The profile also catches a brighter highlight. Change `max` and `max-glare` in the two `VanillaTilt.init` calls to adjust the difference.
+- **Layout.** [style.css](./style.css) sets the perspective, card colors and responsive grid. With reduced motion enabled, CSS hides the particle canvas and shortens transitions. The JavaScript tilt still initializes.
 
-## Project Structure
+## Make it yours
 
-* **`index.html`:** Semantic document structure and social link anchors.
-* **`style.css`:** 3D viewport setup, perspective planes, glassmorphic surfaces, and lighting shaders.
-* **`script.js`:** Mathematical coordinate tracking, easing functions, and hover physics.
+Edit the initials, bio, social URLs and matching accessible labels in [index.html](./index.html). Check each destination before publishing since the original handles may have changed. The [src](./src) experiments are separate from the scripts this page loads.
 
----
+**Missing tilt or stars?** Check the browser console for blocked CDN requests or a WebGL error. The particle scene initializes first, so a failure there can also prevent the tilt handlers from loading.
 
-## Author
+<p align="center">
+  <a href="https://github.com/raghavatgit/sau-cs-core"><img src="./docs/next.svg" width="100%" alt="Next stop: sau-cs-core" /></a>
+</p>
 
-* **Raghav Goyal** (@raghavatgit)
-* **Live Site:** [contactraghav.web.app](https://contactraghav.web.app)
-
-## Technical Verification (2026-10-02)
-- Verification Target: Update performance audit metrics, lighthouse score, and deployment steps
-- Operational Status: Production Verified
-- Memory Profile: Verified zero leak and bounded heap envelope
-- Compliance: Meets standard architectural criteria
-
-## Technical Verification (2026-10-03)
-- Verification Target: Publish interactive 3d physics documentation and submission pipeline specs
-- Operational Status: Production Verified
-- Memory Profile: Verified zero leak and bounded heap envelope
-- Compliance: Meets standard architectural criteria
+[Raghav Goyal](https://github.com/raghavatgit) · [Issues](https://github.com/raghavatgit/ContactMe/issues)
